@@ -125,6 +125,15 @@ h2{font-size:30px;letter-spacing:-.025em;margin:0 0 8px}
 .featured ul{margin:0 0 16px;padding-left:20px;color:var(--muted);font-size:15px}
 .featured li{margin:4px 0}
 @media (max-width:860px){.featured{grid-template-columns:1fr}.featured .shot{min-height:220px;max-height:280px}}
+.featured .kpi-panel{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:30px;background:linear-gradient(150deg,var(--accent-soft),var(--surface-2))}
+.kpi-title{font:600 13px "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi-grid div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi-grid b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--text)}
+.kpi-grid span{font-size:13px;color:var(--muted)}
+.kpi-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.kpi-flow span{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--text);font-weight:500}
+@media (max-width:860px){.featured .kpi-panel{max-height:none}}
 
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -270,9 +279,9 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <div class="area"><h4>Kikar mobile app</h4><ul>
           <li>React Native / Expo app: native home, video feed, halachic times, saved items and a tab bar.</li>
           <li>Article WebView bridge (theme, fullscreen video, navigation), push notifications and forced updates.</li></ul></div>
-        <div class="area"><h4>Editorial tools</h4><ul>
-          <li>A <b>real-time content harvesting and analysis system</b> that tracks competing news sites and matches stories across sources.</li>
-          <li>An <b>RSS analytics dashboard</b> (Next.js, shadcn/ui, React Query) with live metrics and story-match scores.</li></ul></div>
+        <div class="area"><h4>Competitor intelligence</h4><ul>
+          <li>Built <b>Kikar Feed Tracker</b> on my own over six months: a system that collects competitors' articles in real time, matches the same story across sites, and shows the editors who published first and what they missed.</li>
+          <li>About 580 commits and 125,000 lines of TypeScript. It's described in full under <a href="#feed-tracker">Projects</a>.</li></ul></div>
       </div>
     </div>
     <div class="job">
@@ -286,6 +295,33 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
   <div class="wrap">
     <h2>Projects</h2>
     <p class="sub">Products and tools I built on my own with AI agents. Most of them are live, so you can click through and try them.</p>
+
+    <article class="featured" id="feed-tracker">
+      <div class="shot kpi-panel">
+        <div class="kpi-title">Kikar Feed Tracker</div>
+        <div class="kpi-grid">
+          <div><b>~580</b><span>commits, built solo</span></div>
+          <div><b>125K</b><span>lines of TypeScript</span></div>
+          <div><b>~20</b><span>analysis dashboards</span></div>
+          <div><b>6 mo.</b><span>Oct 2025 – Feb 2026</span></div>
+        </div>
+        <div class="kpi-flow"><span>RSS + scraping</span>→<span>embeddings + LLM</span>→<span>story matches</span>→<span>editor dashboards</span></div>
+      </div>
+      <div class="body">
+        <span class="badge">Featured · built solo for Kikar HaShabbat</span>
+        <h3>Kikar Feed Tracker: competitor news intelligence</h3>
+        <p>A system I designed and built alone over about six months. It watches competing Israeli news sites in real time, finds the same story across sources, and shows the newsroom who broke it first, how fast it published, and which stories it missed.</p>
+        <ul>
+          <li><b>Collection:</b> RSS plus scraping with per-site parsers (Playwright, Cheerio), including detection of sponsored content, run by a scheduler and a job queue</li>
+          <li><b>Matching engine:</b> two-step embedding matching (title and summary first, full text only for strong candidates, which saves up to 70% of the computing), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match</li>
+          <li><b>Learns from editors:</b> editors' corrections adjust the matching weights, and the system can export training data for fine-tuning a model</li>
+          <li><b>Dashboard:</b> about 20 tabs covering speed (who published first), competitors, market and sectors, quality and quantity, success and failure analysis, editors, a pivot table, and reports exported to PDF and Excel</li>
+          <li><b>Engineering:</b> Node.js, Express and PostgreSQL with JWT auth and structured logs; Next.js, React Query and Recharts on the front end; Docker, Vitest unit and integration tests, and documentation for deploys and database migrations</li>
+        </ul>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js · Express</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI embeddings</span><span class="tag">NLP</span><span class="tag">Playwright</span><span class="tag">Next.js</span><span class="tag">React Query</span><span class="tag">Recharts</span><span class="tag">Docker</span><span class="tag">Vitest</span></div>
+        <div class="links" style="margin-top:16px"><span style="color:var(--muted);font-weight:500">Private company code: walkthrough on request</span></div>
+      </div>
+    </article>
 
     <article class="featured">
       <div class="shot"><img src="shots/mystory.webp" alt="MyStory home page" loading="lazy"></div>
@@ -303,37 +339,24 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
       </div>
     </article>
 
+    <article class="featured">
+      <div class="shot"><img src="shots/malchut.webp" alt="Malchut HaZohar home page" loading="lazy"></div>
+      <div class="body">
+        <span class="badge">Featured · Zohar study platform</span>
+        <h3>Malchut HaZohar: a Zohar study platform built on Sefaria</h3>
+        <p>An online study house for the Zohar, built for the Or HaRashbi yeshiva. I forked Sefaria's open-source library and turned it into a dedicated platform, with 150+ commits since May 2026.</p>
+        <ul>
+          <li><b>Traditional page view:</b> a custom renderer that lays out the main text with commentaries wrapped around it, like a printed page, with movable commentary zones and a PDF view of the printed editions</li>
+          <li><b>Content pipeline:</b> import of commentaries from Word files, batch import from a CSV list, OneDrive sync with approve and reject, and auto-import of missing texts from Sefaria</li>
+          <li><b>Editorial tools:</b> library and index manager, a text-suggestion and review workflow, and an OCR review tool that uses an LLM, word frequencies and Hebrew letter-confusion rules to find errors</li>
+          <li><b>Infrastructure:</b> Docker Compose with Nginx and Celery, automatic deploys from GitHub Actions to a VPS, nightly Jest tests, staff API tokens and a local MCP server for editing texts</li>
+        </ul>
+        <div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">MongoDB</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Nginx · Celery</span><span class="tag">GitHub Actions</span><span class="tag">LLM · OCR</span></div>
+        <div class="links" style="margin-top:16px"><a href="https://malchut-hazohar.pages.dev/" target="_blank" rel="noopener">Visit site →</a><a href="https://github.com/Daviddov/Sefaria-Project" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </article>
+
     <div class="grid">
-      <article class="card">
-        <div class="shot"><img src="shots/maharal.webp" alt="Maharal works reader" loading="lazy"></div>
-        <div class="body">
-          <h3>Works of the Maharal</h3>
-          <p>A reader with search across all 15 of the Maharal's works. I built the corpus with a Python pipeline from the Sefaria API: 12,000+ referenced segments, 8.6M characters.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Sefaria API</span><span class="tag">Vercel</span></div>
-          <div class="links"><a href="https://maharal-books.vercel.app" target="_blank" rel="noopener">Visit →</a><a href="https://github.com/Daviddov/maharal_books" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="shot"><img src="shots/zohar.webp" alt="Zohar study app" loading="lazy"></div>
-        <div class="body">
-          <h3>Zohar study app</h3>
-          <p>Read the Zohar by chapter and export the text to a Word document.</p>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Sefaria API</span><span class="tag">docx</span></div>
-          <div class="links"><a href="https://daviddov.github.io/sefaria_web_app/" target="_blank" rel="noopener">Visit →</a><a href="https://github.com/Daviddov/sefaria_web_app" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="shot"><img src="shots/commentaries.webp" alt="Zohar on the weekly portion search" loading="lazy"></div>
-        <div class="body">
-          <h3>Zohar on the weekly portion</h3>
-          <p>Pick a Torah portion or verse and get every Zohar passage linked to it.</p>
-          <div class="tags"><span class="tag">Vue 3</span><span class="tag">Vite</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
-          <div class="links"><a href="https://daviddov.github.io/sefaria_web_app/commentaries-grabber/" target="_blank" rel="noopener">Visit →</a><a href="https://github.com/Daviddov/sefaria_web_app" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
       <article class="card">
         <div class="shot"><img src="shots/library.webp" alt="Word library add-in" loading="lazy"></div>
         <div class="body">
@@ -361,16 +384,6 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
           <p>Look up any Israeli plate number on government open data: model, ownership history, mileage tests and disability permits.</p>
           <div class="tags"><span class="tag">JavaScript</span><span class="tag">data.gov.il</span></div>
           <div class="links"><a href="https://daviddov.github.io/vehicle_info_checker/" target="_blank" rel="noopener">Visit →</a><a href="https://github.com/Daviddov/vehicle_info_checker" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="shot"><div class="ph">RSS · analytics</div></div>
-        <div class="body">
-          <h3>RSS analytics dashboard</h3>
-          <p>A dashboard for a news-monitoring system: live article and match counts, source comparison, category breakdown and similarity scores.</p>
-          <div class="tags"><span class="tag">Next.js</span><span class="tag">shadcn/ui</span><span class="tag">React Query</span><span class="tag">Charts</span></div>
-          <div class="links"><a href="https://github.com/Daviddov/claude_feed_ui" target="_blank" rel="noopener">Code →</a></div>
         </div>
       </article>
 
