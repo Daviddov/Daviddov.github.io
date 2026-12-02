@@ -248,7 +248,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <li><b>Stability:</b> fixed page jumps caused by ads on Kikar. Mobile pages rated "Good" in Google's Core Web Vitals went from 0% to 100% (Sep–Nov 2026).</li>
         <li><b>Search:</b> started Babli's rebuild from Next.js to Astro. Google search clicks since then: 2.1x (Sep–Nov vs. Mar–Jun 2026).</li>
         <li><b>Launch:</b> helped build the new i24NEWS Hebrew site in 11 weeks, keeping its existing article addresses.</li>
-        <li><b>Product:</b> built <a href="#feed-tracker">Kikar Feed Tracker</a> alone. It detects categories and uses a semantic model to find articles on the same story, <b>over 95% correct</b> against editors' feedback.</li>
+        <li><b>Product:</b> built <a href="#feed-tracker">Kikar Feed Tracker</a> alone: a scikit-learn category classifier and semantic story matching, <b>over 95% correct</b> against editors' feedback.</li>
+        <li><b>Data science:</b> analyzed what gets articles into Google Discover, with LightGBM models on 6,176 articles (AUC up to 0.81), and turned the findings into a writing playbook.</li>
         <li><b>Experience and design:</b> improve layouts, accessibility and the video player across the sites. All mobile pages on Kikar, Srugim and JFeed are rated "Good" in Google's Core Web Vitals.</li>
         <li><b>SEO &amp; GEO:</b> researched search and AI-search visibility and shipped the fixes on all five sites: structured data, sitemaps, redirects, llms.txt and AI-crawler rules.</li>
         <li><b>Bugs:</b> find and fix them, such as duplicate articles, lost click tracking and video sizing in Safari.</li>
@@ -305,7 +306,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <div class="kpi-title">Kikar Feed Tracker</div>
         <div class="kpi-grid">
           <div><b>1</b><span>developer, start to finish</span></div>
-          <div><b>6 mo.</b><span>main build, from Oct 2025</span></div>
+          <div><b>10 mo.</b><span>Nov 2025 – Aug 2026</span></div>
           <div><b>2-step</b><span>AI matching of stories</span></div>
           <div><b>95%+</b><span>correct story matches</span></div>
         </div>
@@ -314,16 +315,16 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
       <div class="body">
         <span class="badge">Featured · built solo for Kikar HaShabbat</span>
         <h3>Kikar Feed Tracker: competitor news intelligence</h3>
-        <p>A system I designed and built alone over about six months. It watches competing Israeli news sites in real time, finds the same story across sources, and is designed to show who broke it first, how fast it published, and which stories were missed.</p>
+        <p>A system I designed and built alone, from November 2025 to August 2026. It watches competing Israeli news sites in real time, finds the same story across sources, and is designed to show who broke it first, how fast it published, and which stories were missed.</p>
         <ul>
           <li><b>Collection:</b> RSS plus scraping with per-site parsers (Playwright, Cheerio), including detection of sponsored content, run by a scheduler and a job queue</li>
-          <li><b>Category detection</b> for every article.</li>
-          <li><b>Matching engine:</b> two-step embedding matching (title and summary first, full text only for strong candidates), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match. Over 95% of matches are correct, measured against editors' feedback</li>
+          <li><b>Category classifier:</b> a scikit-learn model trained on the system's own data and served as a Python FastAPI service</li>
+          <li><b>Matching engine:</b> BM25 ranking plus two-step embedding matching (title and summary first, full text only for strong candidates), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match. Over 95% of matches are correct, measured against editors' feedback</li>
           <li><b>Feedback:</b> corrections adjust the matching weights, and the system can export training data for fine-tuning a model</li>
           <li><b>Dashboard:</b> about 20 tabs covering speed (who published first), competitors, market and sectors, quality and quantity, success and failure analysis, editors, a pivot table, and reports exported to PDF and Excel</li>
           <li><b>Engineering:</b> Node.js, Express and PostgreSQL with JWT auth and structured logs; Next.js, React Query and Recharts on the front end; Docker, Vitest unit and integration tests, and documentation for deploys and database migrations</li>
         </ul>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js · Express</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI embeddings</span><span class="tag">NLP</span><span class="tag">Playwright</span><span class="tag">Next.js</span><span class="tag">React Query</span><span class="tag">Recharts</span><span class="tag">Docker</span><span class="tag">Vitest</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js · Express</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI embeddings</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">BM25</span><span class="tag">Playwright</span><span class="tag">Next.js</span><span class="tag">React Query</span><span class="tag">Recharts</span><span class="tag">Docker</span><span class="tag">Vitest</span></div>
         <div class="links" style="margin-top:16px"><span style="color:var(--muted);font-weight:500">Private company code: walkthrough on request</span></div>
       </div>
     </article>
@@ -372,7 +373,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
       <div class="skill"><h3>AI development</h3><div class="tags"><span class="tag">Claude Code</span><span class="tag">Multi-agent workflows</span><span class="tag">MCP</span><span class="tag">Browser automation</span><span class="tag">Anthropic API</span></div></div>
       <div class="skill"><h3>Web</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Astro</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">React Native / Expo</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">Tailwind</span><span class="tag">Vitest</span><span class="tag">Core Web Vitals</span><span class="tag">SEO &amp; structured data</span></div></div>
       <div class="skill"><h3>Data &amp; infrastructure</h3><div class="tags"><span class="tag">PostgreSQL / Supabase</span><span class="tag">Cloudflare</span><span class="tag">Vercel</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">pnpm + Turborepo</span><span class="tag">Google Ad Manager</span></div></div>
-      <div class="skill"><h3>Foundations</h3><div class="tags"><span class="tag">Python</span><span class="tag">C / C++</span><span class="tag">Java</span><span class="tag">Algorithms &amp; data structures</span><span class="tag">OOP</span><span class="tag">MAHAT practical engineer</span></div></div>
+      <div class="skill"><h3>Foundations</h3><div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span><span class="tag">C / C++</span><span class="tag">Java</span><span class="tag">Algorithms &amp; data structures</span><span class="tag">OOP</span><span class="tag">MAHAT practical engineer</span></div></div>
     </div>
   </div>
 </section>
