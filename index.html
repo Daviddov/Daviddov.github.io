@@ -248,8 +248,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <li><b>Stability:</b> fixed page jumps caused by ads on Kikar. Mobile pages rated "Good" in Google's Core Web Vitals went from 0% to 100% (Sep–Nov 2026).</li>
         <li><b>Search:</b> started Babli's rebuild from Next.js to Astro. Google search clicks since then: 2.1x (Sep–Nov vs. Mar–Jun 2026).</li>
         <li><b>Launch:</b> helped build the new i24NEWS Hebrew site in 11 weeks, keeping its existing article addresses.</li>
-        <li><b>Product:</b> built <a href="#feed-tracker">Kikar Feed Tracker</a> alone, a system that follows competing news sites.</li>
-        <li><b>Experience and design:</b> improve responsive layouts, accessibility and the video player across the sites.</li>
+        <li><b>Product:</b> built <a href="#feed-tracker">Kikar Feed Tracker</a> alone. It detects categories and uses a semantic model to find articles on the same story, <b>over 95% correct</b> against editors' feedback.</li>
+        <li><b>Experience and design:</b> improve layouts, accessibility and the video player across the sites. All mobile pages on Kikar, Srugim and JFeed are rated "Good" in Google's Core Web Vitals.</li>
         <li><b>Traffic:</b> work to grow search traffic with structured data, sitemaps, redirects and page speed.</li>
         <li><b>Bugs:</b> find and fix them, such as duplicate articles, lost click tracking and video sizing in Safari.</li>
       </ul>
@@ -307,7 +307,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
           <div><b>1</b><span>developer, start to finish</span></div>
           <div><b>6 mo.</b><span>main build, from Oct 2025</span></div>
           <div><b>2-step</b><span>AI matching of stories</span></div>
-          <div><b>~20</b><span>analysis views</span></div>
+          <div><b>95%+</b><span>correct story matches</span></div>
         </div>
         <div class="kpi-flow"><span>RSS + scraping</span>→<span>embeddings + LLM</span>→<span>story matches</span>→<span>editor dashboards</span></div>
       </div>
@@ -317,7 +317,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <p>A system I designed and built alone over about six months. It watches competing Israeli news sites in real time, finds the same story across sources, and is designed to show who broke it first, how fast it published, and which stories were missed.</p>
         <ul>
           <li><b>Collection:</b> RSS plus scraping with per-site parsers (Playwright, Cheerio), including detection of sponsored content, run by a scheduler and a job queue</li>
-          <li><b>Matching engine:</b> two-step embedding matching (title and summary first, full text only for strong candidates), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match</li>
+          <li><b>Category detection</b> for every article.</li>
+          <li><b>Matching engine:</b> two-step embedding matching (title and summary first, full text only for strong candidates), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match. Over 95% of matches are correct, measured against editors' feedback</li>
           <li><b>Feedback:</b> corrections adjust the matching weights, and the system can export training data for fine-tuning a model</li>
           <li><b>Dashboard:</b> about 20 tabs covering speed (who published first), competitors, market and sectors, quality and quantity, success and failure analysis, editors, a pivot table, and reports exported to PDF and Excel</li>
           <li><b>Engineering:</b> Node.js, Express and PostgreSQL with JWT auth and structured logs; Next.js, React Query and Recharts on the front end; Docker, Vitest unit and integration tests, and documentation for deploys and database migrations</li>
