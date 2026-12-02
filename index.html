@@ -319,10 +319,10 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <ul>
           <li><b>Collection:</b> RSS plus scraping with per-site parsers (Playwright, Cheerio), including detection of sponsored content, run by a scheduler and a job queue</li>
           <li><b>Category classifier:</b> a scikit-learn model trained on the system's own data and served as a Python FastAPI service</li>
-          <li><b>Matching engine:</b> BM25 ranking plus two-step embedding matching (title and summary first, full text only for strong candidates), text similarity and NLP, separate rules for news flashes, VOD and sponsored posts, and LLM checks of borderline pairs, with a confidence score for every match. Over 95% of matches are correct, measured against editors' feedback</li>
+          <li><b>Minimal AI checks:</b> a layered filter decides which pairs are worth comparing. Articles are grouped in 24-hour windows, pre-ranked with a Hebrew-aware BM25, compared by title and summary embeddings first and full text only for strong candidates, then judged against dynamic thresholds (time gap, category, shared entities). Matches join story clusters, so a story is not compared again. Only pairs that pass every layer reach GPT-4o-mini. Over 95% of matches are correct, measured against editors' feedback</li>
           <li><b>Feedback:</b> corrections adjust the matching weights, and the system can export training data for fine-tuning a model</li>
           <li><b>Dashboard:</b> about 20 tabs covering speed (who published first), competitors, market and sectors, quality and quantity, success and failure analysis, editors, a pivot table, and reports exported to PDF and Excel</li>
-          <li><b>Speed, memory and cost:</b> processing in 24-hour windows cut memory from 600 MB to 150 MB, with caching, deduplication and memory guards; the two-step matching skips most of the expensive comparisons</li>
+          <li><b>Speed, memory and cost:</b> processing in 24-hour windows cut memory from 600 MB to 150 MB, with caching, deduplication and memory guards</li>
           <li><b>Security:</b> authenticated API with rate limiting</li>
           <li><b>Engineering:</b> Node.js, Express and PostgreSQL with JWT auth and structured logs; Next.js, React Query and Recharts on the front end; Docker, Vitest unit and integration tests, and documentation for deploys and database migrations</li>
         </ul>
