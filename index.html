@@ -299,7 +299,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="sub">The three largest systems I built or adapted on my own.</p>
+    <p class="sub">The two largest systems I built on my own.</p>
 
     <article class="featured" id="feed-tracker">
       <div class="shot kpi-panel">
@@ -345,22 +345,6 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
       </div>
     </article>
 
-    <article class="featured">
-      <div class="shot kpi-panel"><div class="kpi-title">Zohar study platform</div><div class="kpi-flow"><span>Word · CSV · OneDrive</span>→<span>review</span>→<span>traditional page view</span></div></div>
-      <div class="body">
-        <span class="badge">Featured · Sefaria fork</span>
-        <h3>Zohar study platform built on Sefaria</h3>
-        <p>I forked Sefaria's open-source library and adapted it into a dedicated platform for studying the Zohar.</p>
-        <ul>
-          <li><b>Traditional page view:</b> a custom renderer that lays out the main text with commentaries wrapped around it, like a printed page, with movable commentary zones and a PDF view of the printed editions</li>
-          <li><b>Content pipeline:</b> import of commentaries from Word files, batch import from a CSV list, OneDrive sync with approve and reject, and auto-import of missing texts from Sefaria</li>
-          <li><b>Editorial tools:</b> library and index manager, a text-suggestion and review workflow, and an OCR review tool that uses an LLM, word frequencies and Hebrew letter-confusion rules to find errors</li>
-          <li><b>Infrastructure:</b> Docker Compose with Nginx and Celery, automatic deploys from GitHub Actions to a VPS, nightly Jest tests, staff API tokens and a local MCP server for editing texts</li>
-        </ul>
-        <div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">MongoDB</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Nginx · Celery</span><span class="tag">GitHub Actions</span><span class="tag">LLM · OCR</span></div>
-        <div class="links" style="margin-top:16px"><a href="https://github.com/Daviddov/Sefaria-Project" target="_blank" rel="noopener">Code →</a></div>
-      </div>
-    </article>
 
   </div>
 </section>
